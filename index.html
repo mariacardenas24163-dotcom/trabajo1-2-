@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Come monedas</title>
+    <style>
+        body {
+            background-color: darkgreen;
+            color: white;
+            font-family: Verdana;
+            text-align: center;
+        }
+        button {
+            background-color: gold;
+            padding: 10px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Juego 2: Come monedas</h2>
+    <p>Usa las flechas. Puntos: <span id="puntos">0</span></p>
+    <button id="reiniciar">Reiniciar</button>
+
+    <div style="position: relative; width: 300px; height: 300px; margin: 20px auto; background-color: honeydew; border: 5px solid gold;">
+        <div id="moneda" style="position: absolute; left: 150px; top: 150px; font-size: 35px;">🪙</div>
+        <div id="rana" style="position: absolute; left: 0px; top: 0px; font-size: 35px;">🐸</div>
+    </div>
+
+<script>
+const rana = document.getElementById("rana")
+const moneda = document.getElementById("moneda")
+const puntosTexto = document.getElementById("puntos")
+const reiniciar = document.getElementById("reiniciar")
+
+let puntos = 0
+let x = 0
+let y = 0
+let monedaX = 150
+let monedaY = 150
+
+document.onkeydown = function (evento) {
+    if (evento.key === "ArrowRight" && x < 250) x = x + 50
+    if (evento.key === "ArrowLeft" && x > 0) x = x - 50
+    if (evento.key === "ArrowDown" && y < 250) y = y + 50
+    if (evento.key === "ArrowUp" && y > 0) y = y - 50
+    rana.style.left = x + "px"
+    rana.style.top = y + "px"
+
+    if (x === monedaX && y === monedaY) {
+        puntos = puntos + 1
+        puntosTexto.textContent = puntos
+        monedaX = Math.floor(Math.random() * 6) * 50
+        monedaY = Math.floor(Math.random() * 6) * 50
+        moneda.style.left = monedaX + "px"
+        moneda.style.top = monedaY + "px"
+    }
+}
+
+reiniciar.onclick = function () {
+    puntos = 0
+    x = 0
+    y = 0
+    puntosTexto.textContent = puntos
+    rana.style.left = "0px"
+    rana.style.top = "0px"
+}
+</script>
+</body>
+</html>
